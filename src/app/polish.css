@@ -1,0 +1,103 @@
+/* Design polish (loaded last). */
+
+/* Never let anything make the page scroll sideways. */
+html, body { overflow-x: clip; }
+
+/* ---------- Typographic posters ---------- */
+.poster { container-type: inline-size; }
+.poster-art {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 3cqw;
+  padding: 9cqw; color: #fff; text-align: left;
+  background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .28));
+}
+.poster-icon {
+  position: absolute; top: 8cqw; right: 8cqw; width: 15cqw; height: 15cqw; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255, 255, 255, .18); backdrop-filter: blur(2px);
+}
+.poster-icon .icon { width: 55%; height: 55%; }
+.poster-title {
+  font-family: var(--font-head); font-weight: 700; font-size: 12cqw; line-height: 1.02; letter-spacing: -.03em;
+  text-wrap: balance; overflow-wrap: anywhere; text-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.poster-artist {
+  font-size: 5.2cqw; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .92;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Thumbnails (tickets list, booking rows): just the icon, centred. */
+@container (max-width: 130px) {
+  .poster-art { justify-content: center; align-items: center; padding: 0; background: none; }
+  .poster-title, .poster-artist { display: none; }
+  .poster-icon { position: static; width: 46cqw; height: 46cqw; }
+}
+.poster::after { opacity: .6; }
+.ticket-top .poster .icon, .booking-item .poster .icon { width: auto; height: auto; }
+
+/* ---------- Event cards ---------- */
+.grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 20px; }
+.event-card { gap: 10px; }
+.event-card .poster { aspect-ratio: 3 / 4; border-radius: 10px; box-shadow: var(--shadow-sm); }
+.event-card:hover .poster { transform: translateY(-3px); box-shadow: var(--shadow); }
+.event-card-body { display: grid; gap: 3px; min-width: 0; }
+.event-card h3 {
+  margin: 0; font-size: 16px; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.event-card .meta { margin: 0; display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.event-card .price { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.event-card .price span { color: var(--muted); font-weight: 400; }
+.date-badge { left: 10px; top: 10px; padding: 5px 8px; border-radius: 8px; font-size: 10px; background: rgba(10, 10, 14, .62); }
+.date-badge b { font-size: 18px; }
+.card-badge { right: auto; left: 10px; top: auto; bottom: 10px; font-size: 10.5px; padding: 4px 8px; }
+
+/* Rails: 5 across on desktop, about 2.3 on phones (a peek of the next card). */
+.rail-track { grid-auto-columns: calc((100% - 4 * 20px) / 5); }
+
+/* Hero banner poster + event page poster use the same typographic art. */
+.hero-slide-poster { width: 190px; aspect-ratio: 3 / 4; }
+.event-hero-inner .poster { aspect-ratio: 3 / 4; }
+@media (min-width: 881px) {
+  .event-hero-inner { grid-template-columns: 260px 1fr; }
+}
+.hero-dots button { background: rgba(255, 255, 255, .4); }
+
+/* ---------- Header on small screens ---------- */
+.header-inner, .header-actions { min-width: 0; }
+.brand { flex-shrink: 0; }
+
+@media (max-width: 1024px) {
+  .rail-track { grid-auto-columns: calc((100% - 3 * 16px) / 4); }
+}
+@media (max-width: 880px) {
+  .rail-track { grid-auto-columns: 30%; gap: 14px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 14px; }
+  .event-hero-inner { grid-template-columns: 1fr; gap: 20px; }
+  .event-hero-inner .poster { width: 170px; max-width: 100%; }
+  .event-hero h1 { font-size: 28px; }
+  .event-facts { margin: 16px 0 20px; }
+}
+@media (max-width: 560px) {
+  .header-inner { gap: 6px; }
+  .header-actions { gap: 2px; }
+  .city-btn { padding: 8px 4px; }
+  .city-btn span { max-width: 92px; }
+  .city-btn .icon:last-child { display: none; }
+  .header-actions .btn.small { padding: 7px 11px; }
+  .rail-track { grid-auto-columns: 43%; gap: 12px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .event-card h3 { font-size: 15px; }
+  .hero-slide { min-height: 0; padding: 24px 20px 40px; }
+  .hero-slide h2 { font-size: 26px; }
+  .hero-meta { flex-direction: column; gap: 6px; margin: 12px 0 18px; }
+  .hero-slide p { font-size: 14px; }
+  .filters-bar { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .filters-bar .search-field { grid-column: 1 / -1; }
+  .filters-bar select { padding: 10px; font-size: 14px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; }
+  .page-head h1 { font-size: 26px; }
+}
+@media (max-width: 400px) {
+  .logo-text { display: none; }
+}
